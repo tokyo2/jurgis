@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Designer</title>
+<meta name="description" content="An interactive psychological story about a graphic designer, a café chain, and one very long week.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="fog"></div>
+
+  <div id="figure" aria-hidden="true">
+    <div class="fig-rim">
+      <div class="fig-body"></div>
+      <div class="fig-head"></div>
+    </div>
+    <div class="fig-solid">
+      <div class="fig-body"></div>
+      <div class="fig-head"></div>
+    </div>
+  </div>
+
+  <main id="content">
+    <div id="daycard" aria-live="polite"></div>
+    <div id="card"></div>
+    <p id="line" aria-live="polite"></p>
+    <div id="choices"></div>
+    <div id="continue" aria-hidden="true">continue <span>›</span></div>
+  </main>
+
+  <div id="log" aria-hidden="true"></div>
+  <div id="session" aria-hidden="true"></div>
+
+  <section id="title" class="screen show">
+    <h1>THE<br>DESIGNER</h1>
+    <p class="sub">One working week. Five decisions.</p>
+    <button id="begin" class="btn">Begin</button>
+    <p class="hint">Sound on · headphones recommended · ~7 minutes</p>
+  </section>
+
+  <section id="end" class="screen">
+    <p class="eyebrow">Session closed</p>
+    <h2 id="end-title"></h2>
+    <ol id="end-list"></ol>
+    <p class="compare">Compare your week with someone who isn't you.</p>
+    <button id="restart" class="btn">Begin again</button>
+  </section>
+
+  <div id="controls">
+    <button id="tg-sound" class="tg" aria-pressed="true" title="Ambient sound">sound</button>
+    <button id="tg-voice" class="tg" aria-pressed="true" title="Narrator voice">voice</button>
+  </div>
+
+  <div id="grain"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script src="story.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
