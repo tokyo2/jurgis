@@ -210,17 +210,13 @@
     if (b.fx) await doFx(b.fx);
     if (b.card) showCard(b.card);
     await showLine(b.text, b.vs === "reveal");
+    // waits for the player: click / tap / space / enter. Never advances by itself.
     const adv = waitAdvance(400);
-    let timer;
-    const auto = new Promise(res => {
-      playVoice(b.id).then(async ok => {
-        if (!ok) await sleep(Math.min(5200, 1200 + b.text.length * 40));
-        el.cont.classList.add("show");
-        timer = setTimeout(res, b.card ? 2400 : b.vs === "reveal" ? 1100 : 650);
-      });
+    playVoice(b.id).then(async ok => {
+      if (!ok) await sleep(Math.min(3000, 800 + b.text.length * 20));
+      if (advanceHook) el.cont.classList.add("show");
     });
-    await Promise.race([adv, auto]);
-    clearTimeout(timer); advanceHook = null;
+    await adv;
     stopVoice(); el.cont.classList.remove("show");
   }
   async function playBeats(list) {
