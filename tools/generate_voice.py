@@ -15,9 +15,9 @@ VOICE_ID = "wgHvco1wiREKN0BdyVx5"
 MODEL = "eleven_multilingual_v2"
 SETTINGS = {
     # friendly, slightly playful narrator
-    "default": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": 0.95},
+    "default": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": 1.12},
     # the reveal: colder, steadier, slower
-    "reveal": {"stability": 0.78, "similarity_boost": 0.85, "style": 0.05, "use_speaker_boost": True, "speed": 0.86},
+    "reveal": {"stability": 0.78, "similarity_boost": 0.85, "style": 0.05, "use_speaker_boost": True, "speed": 1.0},
 }
 
 
@@ -86,6 +86,11 @@ def main():
         open(f, "wb").write(tts(key, text, vs))
         manifest[lid] = h; made += 1
         json.dump(manifest, open(mpath, "w"), indent=1, sort_keys=True)
+    keep = {lid for lid, _, _ in lines}
+    for f in os.listdir(out):
+        if f.endswith(".mp3") and f[:-4] not in keep:
+            os.remove(os.path.join(out, f)); manifest.pop(f[:-4], None); print(f"  removed unused {f}")
+    json.dump(manifest, open(mpath, "w"), indent=1, sort_keys=True)
     print(f"Done. {made} file(s) generated.")
 
 

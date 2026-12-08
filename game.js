@@ -170,17 +170,17 @@
   }
   async function clearCard() {
     if (el.card.style.display === "none" || !el.card.innerHTML) return;
-    el.card.classList.remove("show"); await sleep(700); el.card.style.display = "none"; el.card.innerHTML = "";
+    el.card.classList.remove("show"); await sleep(450); el.card.style.display = "none"; el.card.innerHTML = "";
   }
   async function showLine(text, reveal) {
     el.line.classList.remove("show");
-    await sleep(450);
+    await sleep(280);
     el.line.textContent = text;
     el.line.classList.toggle("reveal", !!reveal);
     void el.line.offsetWidth;
     el.line.classList.add("show");
   }
-  async function hideLine() { el.line.classList.remove("show"); await sleep(600); el.line.textContent = ""; }
+  async function hideLine() { el.line.classList.remove("show"); await sleep(450); el.line.textContent = ""; }
   function logLine(t) { const d = document.createElement("div"); d.textContent = t; el.log.appendChild(d); }
 
   async function doFx(fx) {
@@ -210,14 +210,18 @@
     if (b.fx) await doFx(b.fx);
     if (b.card) showCard(b.card);
     await showLine(b.text, b.vs === "reveal");
-    const adv = waitAdvance(500);
-    const spoken = playVoice(b.id).then(async ok => {
-      if (!ok) await sleep(Math.min(5200, 1400 + b.text.length * 32));
-      el.cont.classList.add("show");
+    const adv = waitAdvance(400);
+    let timer;
+    const auto = new Promise(res => {
+      playVoice(b.id).then(async ok => {
+        if (!ok) await sleep(Math.min(5200, 1200 + b.text.length * 40));
+        el.cont.classList.add("show");
+        timer = setTimeout(res, b.card ? 2400 : b.vs === "reveal" ? 1100 : 650);
+      });
     });
-    await adv;
+    await Promise.race([adv, auto]);
+    clearTimeout(timer); advanceHook = null;
     stopVoice(); el.cont.classList.remove("show");
-    spoken.catch(() => {});
   }
   async function playBeats(list) {
     const vis = list.filter(visible);
@@ -238,7 +242,7 @@
       el.choices.appendChild(b);
       return b;
     });
-    for (const b of btns) { await sleep(260); b.classList.add("show"); }
+    for (const b of btns) { await sleep(180); b.classList.add("show"); }
     const t0 = performance.now();
     const idx = await new Promise(resolve => {
       btns.forEach((b, i) => b.addEventListener("click", () => resolve(i), { once: true }));
@@ -248,9 +252,9 @@
     const secs = (performance.now() - t0) / 1000;
     stopVoice(); Snd.click(); tiltFig();
     btns.forEach((b, i) => { b.disabled = true; b.classList.add(i === idx ? "picked" : "gone"); });
-    await sleep(1100);
+    await sleep(750);
     btns[idx].classList.add("gone");
-    await sleep(600);
+    await sleep(450);
     el.choices.innerHTML = "";
     return { opt: options[idx], secs };
   }
@@ -265,13 +269,13 @@
     await hideLine(); await clearCard();
     el.day.classList.remove("show");
     el.day.className = "big";
-    el.day.innerHTML = `${d.title}<small>${d.time}</small>`;
+    el.day.innerHTML = `<div>${d.title}<small>${d.time}</small></div>`;
     Snd.boom();
     void el.day.offsetWidth; el.day.classList.add("show", "flick");
     if (d.fig) setFig(d.fig);
     flickerFig();
-    await sleep(2800);
-    el.day.classList.remove("show"); await sleep(1300);
+    await sleep(1900);
+    el.day.classList.remove("show"); await sleep(800);
     el.day.className = ""; el.day.textContent = `${d.title} · ${d.time}`;
     void el.day.offsetWidth; el.day.classList.add("show");
   }
@@ -357,7 +361,13 @@
     // unlock audio element on iOS
     voiceEl.src = "audio/i01.mp3"; voiceEl.muted = true; voiceEl.play().then(() => { voiceEl.pause(); voiceEl.muted = false; }).catch(() => { voiceEl.muted = false; });
     el.title.classList.remove("show");
-    await sleep(1800);
+    Snd.boom();
+    // the figure steps back into the dark and the week begins
+    setFig({ o: 0.85, s: 1 }); el.fig.classList.add("center");
+    el.body.classList.remove("opening");
+    await sleep(50);
+    el.fig.classList.remove("center"); setFig({ o: 0.15, s: 0.8 });
+    await sleep(2200);
     run();
   });
   $("#restart").addEventListener("click", async () => {

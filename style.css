@@ -10,7 +10,7 @@
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --fig-o: .2;
   --fig-s: .85;
-  --slow: 1.6s;
+  --slow: 1.05s;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ── text ── */
 #content {
   position: absolute; z-index: 5; left: 0; top: 0; bottom: 0;
-  width: min(62vw, 860px); padding: 0 0 0 8vw;
+  width: min(66vw, 1000px); padding: 0 0 0 7vw;
   display: flex; flex-direction: column; justify-content: flex-start; gap: 1.6rem;
   overflow-y: auto; scrollbar-width: none; padding-top: 3rem; padding-bottom: 4rem;
 }
@@ -92,8 +92,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #content > :last-child { margin-bottom: auto; }
 #line {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(1.55rem, 2.9vw, 2.75rem); line-height: 1.22; letter-spacing: -.005em;
-  color: var(--ink); max-width: 30ch; min-height: 1.3em;
+  font-size: clamp(1.85rem, 3.4vw, 3.25rem); line-height: 1.18; letter-spacing: -.005em;
+  color: var(--ink); max-width: 28ch; min-height: 1.3em;
   opacity: 0; transform: translateY(10px); filter: blur(6px);
   transition: opacity var(--slow) ease, transform var(--slow) ease, filter var(--slow) ease;
   text-wrap: pretty;
@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   100% { text-shadow: none; transform: none }
 }
 
-#daycard { font-family: var(--mono); font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red);
+#daycard { font-family: var(--mono); font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red);
   opacity: 0; transition: opacity 1.4s; min-height: 1em; }
 #daycard.show { opacity: .9; }
 #daycard.big { position: fixed; inset: 0; display: grid; place-items: center; z-index: 30; pointer-events: none;
@@ -118,36 +118,36 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes dayflick { 0%{opacity:0} 10%{opacity:.9} 14%{opacity:.1} 22%{opacity:.9} 60%{opacity:.6} 64%{opacity:.9} }
 
 /* message card */
-#card { max-width: 34rem; font-size: .93rem; line-height: 1.55; color: #cfcac4;
+#card { max-width: 38rem; font-size: 1.06rem; line-height: 1.55; color: #cfcac4;
   border-left: 1px solid var(--red-soft); padding: .2rem 0 .2rem 1.1rem;
   opacity: 0; transform: translateY(8px); transition: opacity 1.2s ease, transform 1.2s ease; display: none; }
 #card.show { opacity: 1; transform: none; }
-#card .from { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+#card .from { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 #card .subj { font-weight: 500; margin: .35rem 0 .5rem; color: var(--ink); }
 #card .body { white-space: pre-line; font-weight: 300; }
-#card table { margin-top: .8rem; border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: .74rem; }
+#card table { margin-top: .8rem; border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: .84rem; }
 #card td { padding: .35rem .6rem .35rem 0; border-top: 1px solid #222; color: var(--dim); }
 #card td:last-child { text-align: right; color: var(--ink); }
 #card tr.self td { color: var(--red); }
 
 /* choices */
-#choices { display: flex; flex-direction: column; gap: .7rem; max-width: 36rem; }
+#choices { display: flex; flex-direction: column; gap: .75rem; max-width: 42rem; }
 .choice {
   display: flex; gap: 1rem; align-items: baseline; text-align: left;
   padding: .95rem 1.15rem; border: 1px solid #2a2725; background: rgba(10,10,10,.55);
-  font-size: 1rem; line-height: 1.45; font-weight: 300; color: #d8d3cd;
+  font-size: 1.14rem; line-height: 1.42; font-weight: 300; color: #d8d3cd;
   opacity: 0; transform: translateY(8px);
   transition: opacity .9s ease, transform .9s ease, border-color .35s, background .35s, color .35s;
   backdrop-filter: blur(2px);
 }
 .choice.show { opacity: 1; transform: none; }
-.choice .k { font-family: var(--mono); font-size: .78rem; color: var(--red); letter-spacing: .1em; }
+.choice .k { font-family: var(--mono); font-size: .86rem; color: var(--red); letter-spacing: .1em; }
 .choice:hover, .choice:focus-visible { border-color: var(--red-soft); background: rgba(40,10,8,.45); color: #fff; outline: none; }
 .choice.picked { border-color: var(--red); color: #fff; }
 .choice.gone { opacity: 0 !important; transition: opacity .6s; }
-#choices.final .choice { font-family: var(--serif); font-size: 1.6rem; padding: .7rem 1.3rem; }
+#choices.final .choice { font-family: var(--serif); font-size: 1.9rem; padding: .7rem 1.3rem; }
 
-#continue { font-family: var(--mono); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--dim);
+#continue { font-family: var(--mono); font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: var(--dim);
   opacity: 0; transition: opacity .8s; pointer-events: none; }
 #continue.show { opacity: .7; animation: pulse 2.4s ease-in-out infinite; }
 #continue span { color: var(--red); }
@@ -155,7 +155,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* log + session */
 #log { position: absolute; z-index: 6; right: 1.4rem; top: 1.2rem; text-align: right;
-  font-family: var(--mono); font-size: .68rem; line-height: 1.7; color: var(--red); opacity: .75; pointer-events: none; }
+  font-family: var(--mono); font-size: .76rem; line-height: 1.7; color: var(--red); opacity: .75; pointer-events: none; }
 #log div { opacity: 0; animation: logIn 1.2s forwards; }
 @keyframes logIn { to { opacity: 1 } }
 #session { position: absolute; z-index: 6; left: 1.4rem; bottom: 1.2rem; font-family: var(--mono); font-size: .65rem;
@@ -185,7 +185,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 #end .eyebrow { font-family: var(--mono); font-size: .7rem; letter-spacing: .4em; text-transform: uppercase; color: var(--red); }
 #end h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 7vw, 5rem); }
-#end-list { list-style: none; max-width: 36rem; text-align: left; font-size: .9rem; line-height: 1.5; color: #bbb5ae; font-weight: 300; }
+#end-list { list-style: none; max-width: 40rem; text-align: left; font-size: 1rem; line-height: 1.5; color: #bbb5ae; font-weight: 300; }
 #end-list li { padding: .5rem 0; border-top: 1px solid #1c1c1c; display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
 #end-list li b { font-family: var(--mono); font-weight: 400; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); padding-top: .2rem; }
 .compare { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--dim); }
@@ -212,9 +212,9 @@ body.lights #content { background: linear-gradient(90deg, rgba(235,232,227,.85),
   #figure.flicker { animation: figflick 2.2s steps(1) 1; }
   #content { width: 100%; padding: 4.5rem 1.4rem 4.5rem; gap: 1.1rem; }
   #content > :last-child { margin-bottom: 0; }
-  #line { font-size: clamp(1.35rem, 6vw, 1.8rem); max-width: none; text-shadow: 0 0 18px #000, 0 0 6px #000; }
-  #card { font-size: .86rem; background: rgba(5,5,5,.78); padding: .7rem .9rem; }
-  .choice { font-size: .92rem; padding: .8rem .95rem; background: rgba(8,8,8,.85); }
+  #line { font-size: clamp(1.5rem, 6.6vw, 2.05rem); max-width: none; text-shadow: 0 0 18px #000, 0 0 6px #000; }
+  #card { font-size: .95rem; background: rgba(5,5,5,.78); padding: .7rem .9rem; }
+  .choice { font-size: 1rem; padding: .8rem .95rem; background: rgba(8,8,8,.85); }
   #log { top: .8rem; right: .9rem; font-size: .6rem; }
   body.lights #content { background: linear-gradient(0deg, rgba(235,232,227,.92) 60%, transparent); }
   body.lights #line { text-shadow: none; }
@@ -222,4 +222,30 @@ body.lights #content { background: linear-gradient(90deg, rgba(235,232,227,.85),
 
 @media (prefers-reduced-motion: reduce) {
   #grain, #fog, #figure, .fig-head, .fig-body, #title h1 { animation: none !important; }
+}
+
+/* ── opening ── */
+#title { background: transparent; justify-content: flex-end; padding-bottom: 9vh; }
+#title .op-text { display: flex; flex-direction: column; align-items: center; gap: 1rem; position: relative; z-index: 2;
+  opacity: 0; animation: opText 1.6s ease 4.2s forwards; }
+@keyframes opText { to { opacity: 1 } }
+.op-time { font-family: var(--mono); font-size: .8rem; letter-spacing: .35em; text-transform: uppercase; color: var(--red);
+  text-shadow: 0 0 12px #000; animation: titleflick 6s steps(1) 5s infinite; }
+.op-btn { background: rgba(5,5,5,.6); backdrop-filter: blur(3px); padding: 1rem 3rem; }
+.op-beam { position: absolute; left: 50%; top: -5vh; width: 70vh; height: 110vh; translate: -50% 0; pointer-events: none;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(235,225,215,.16), rgba(235,225,215,.05) 55%, transparent 92%);
+  filter: blur(18px); opacity: 0; animation: bulb 6s ease-out .4s forwards; }
+body.opening #figure { right: calc(50% - 82vh * 527 / 1689 / 2); --fig-s: 1;
+  animation: bulb 6s ease-out .4s forwards, sway 11s ease-in-out infinite; }
+body.opening #fog { opacity: .4; }
+body.opening .fig-rim { opacity: .9; }
+body.opening .fig-rim .fig-head, body.opening .fig-rim .fig-body { background: #6b2a24; }
+@keyframes bulb {
+  0% { opacity: 0; transform: scale(.94) } 18% { opacity: 0 } 19% { opacity: .55 } 21% { opacity: 0 }
+  27% { opacity: .7 } 28% { opacity: .08 } 34% { opacity: .78 } 100% { opacity: .85; transform: scale(1) }
+}
+@media (max-width: 760px) {
+  body.opening #figure { right: 50%; animation: bulb 6s ease-out .4s forwards; }
+  .op-beam { width: 100vw; }
 }

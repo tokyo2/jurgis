@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="opening">
 <div id="stage">
   <div id="fog"></div>
 
@@ -38,10 +38,12 @@
   <div id="session" aria-hidden="true"></div>
 
   <section id="title" class="screen show">
-    <h1>THE<br>DESIGNER</h1>
-    <p class="sub">One working week. Five decisions.</p>
-    <button id="begin" class="btn">Begin</button>
-    <p class="hint">Sound on · headphones recommended · ~7 minutes</p>
+    <div class="op-beam"></div>
+    <div class="op-text">
+      <p class="op-time">Monday · 08:47 · 1 new message</p>
+      <button id="begin" class="btn op-btn">Enter</button>
+      <p class="hint">headphones on</p>
+    </div>
   </section>
 
   <section id="end" class="screen">
