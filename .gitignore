@@ -2,3 +2,5 @@
 *.txt
 *.jfif
 __pycache__/
+*.docx
+*.pdf
