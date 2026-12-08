@@ -331,6 +331,7 @@
     setFig({ o: 0, s: 1.3 });
     await sleep(2600);
     showEnd();
+    running = false;
   }
 
   function showEnd() {
@@ -352,7 +353,10 @@
   }
 
   /* ───────── controls ───────── */
-  $("#begin").addEventListener("click", async () => {
+  let running = false;   // guard: the story must only ever run once at a time
+  $("#begin").addEventListener("click", async e => {
+    if (running) return; running = true;
+    e.currentTarget.disabled = true; e.currentTarget.blur();
     Snd.init(); if (Snd.ctx && Snd.ctx.state === "suspended") Snd.ctx.resume();
     // unlock audio element on iOS
     voiceEl.src = "audio/i01.mp3"; voiceEl.muted = true; voiceEl.play().then(() => { voiceEl.pause(); voiceEl.muted = false; }).catch(() => { voiceEl.muted = false; });
@@ -366,7 +370,8 @@
     await sleep(2200);
     run();
   });
-  $("#restart").addEventListener("click", async () => {
+  $("#restart").addEventListener("click", async e => {
+    if (running) return; running = true; e.currentTarget.blur();
     el.end.classList.remove("show"); reset(); await sleep(1800); run();
   });
   const tgS = $("#tg-sound"), tgV = $("#tg-voice");
