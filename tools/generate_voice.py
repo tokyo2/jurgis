@@ -17,6 +17,8 @@ SETTINGS = {
     # friendly, slightly playful narrator
     "default": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": 1.12},
     # the reveal: colder, steadier, slower
+    # annoyed: when the player skips too fast
+    "angry": {"stability": 0.3, "similarity_boost": 0.8, "style": 0.65, "use_speaker_boost": True, "speed": 1.05},
     "reveal": {"stability": 0.78, "similarity_boost": 0.85, "style": 0.05, "use_speaker_boost": True, "speed": 1.0},
 }
 
@@ -42,7 +44,8 @@ def load_lines():
         if lid in seen:
             sys.exit(f"Duplicate id: {lid}")
         seen.add(lid)
-        vs = "reveal" if 'vs: "reveal"' in (pre + post) else "default"
+        mv = re.search(r'vs:\s*"(\w+)"', pre + post)
+        vs = mv.group(1) if mv else "default"
         text = text.replace('\\"', '"')
         lines.append((lid, text, vs))
     return lines

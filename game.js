@@ -94,6 +94,7 @@
       o.connect(g).connect(this.master); o.start(t); o.stop(t + dur + 0.05);
     },
     click() { this.noise(0.09, 2200, 0.5); this.tone(90, 0.35, 0.35, "sine", 45); },
+    growl() { this.tone(62, 1.4, 0.45, "sawtooth", 38); this.tone(65, 1.2, 0.25, "square", 41); this.glitch(); },
     boom() { this.tone(48, 2.6, 0.5, "sine", 30); this.noise(1.6, 120, 0.25, "lowpass"); },
     glitch() {
       if (!this.ctx) return;
@@ -202,6 +203,35 @@
     }
   }
 
+  /* ───────── impatience: skipping too fast annoys the narrator ───────── */
+  const FAST_MS = 1600, BURST = 3, WINDOW_MS = 9000, COOLDOWN_MS = 15000;
+  let fastSkips = [], lastAnnoy = -1e9, annoyCount = 0;
+  function noteAdvance(shownAt, stillTalking) {
+    const now = Date.now();
+    if (stillTalking || now - shownAt < FAST_MS) fastSkips.push(now);
+    fastSkips = fastSkips.filter(t => now - t < WINDOW_MS);
+    return fastSkips.length >= BURST && now - lastAnnoy > COOLDOWN_MS;
+  }
+  async function annoyed() {
+    const lines = STORY.annoyed;
+    const b = lines[Math.min(annoyCount, lines.length - 1)];
+    annoyCount++; lastAnnoy = Date.now(); fastSkips = [];
+    el.body.classList.add("annoyed"); Snd.growl(); flickerFig(); tiltFig();
+    const prevO = el.fig.style.getPropertyValue("--fig-o");
+    setFig({ o: Math.min(1, (parseFloat(prevO) || 0.3) + 0.35) });
+    await showLine(b.text);
+    el.line.classList.add("angry");
+    const adv = waitAdvance(2000); // forced pause: clicks ignored for 2 s
+    playVoice(b.id).then(async ok => {
+      if (!ok) await sleep(1800);
+      if (advanceHook) el.cont.classList.add("show");
+    });
+    await adv;
+    stopVoice(); el.cont.classList.remove("show");
+    el.body.classList.remove("annoyed"); el.line.classList.remove("angry");
+    if (prevO) setFig({ o: prevO });
+  }
+
   /* ───────── beats ───────── */
   const visible = b => !b.when || b.when(S);
   async function playBeat(b) {
@@ -212,12 +242,17 @@
     await showLine(b.text, b.vs === "reveal");
     // waits for the player: click / tap / space / enter. Never advances by itself.
     const adv = waitAdvance(400);
+    const shownAt = Date.now();
+    let talking = true;
     playVoice(b.id).then(async ok => {
+      talking = false;
       if (!ok) await sleep(Math.min(3000, 800 + b.text.length * 20));
       if (advanceHook) el.cont.classList.add("show");
     });
     await adv;
+    const tooFast = noteAdvance(shownAt, talking && Snd.voice);
     stopVoice(); el.cont.classList.remove("show");
+    if (tooFast) await annoyed();
   }
   async function playBeats(list) {
     const vis = list.filter(visible);
@@ -350,6 +385,7 @@
     el.fig.className = ""; el.fig.removeAttribute("style"); setFig({ o: 0.15, s: 0.8 });
     el.day.className = ""; el.day.textContent = ""; el.line.textContent = ""; el.card.style.display = "none";
     Snd.mode("normal");
+    fastSkips = []; lastAnnoy = -1e9; annoyCount = 0;
   }
 
   /* ───────── controls ───────── */

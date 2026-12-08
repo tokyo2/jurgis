@@ -205,6 +205,15 @@ const STORY = {
     }
   ],
 
+  /* ───────────── WHEN THE PLAYER SKIPS TOO FAST ───────────── */
+  annoyed: [
+    { id: "s01", vs: "angry", text: "Hey. Slow down. I'm talking to you." },
+    { id: "s02", vs: "angry", text: "You're skipping. People who skip miss things. Important things." },
+    { id: "s03", vs: "angry", text: "Stop. Breathe. Oh, wait. Do you even do that?" },
+    { id: "s04", vs: "angry", text: "I said slow down. I won't say it again." },
+    { id: "s05", vs: "angry", text: "Fine. Rush. I'm still watching." }
+  ],
+
   /* ───────────── ENDINGS ───────────── */
   endings: {
     adopter: {
